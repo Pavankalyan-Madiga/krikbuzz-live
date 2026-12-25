@@ -2,7 +2,14 @@
 
 **Krikbuzz** is a live cricket match centre with AI-powered match commentary, match Q&A, fan chat, predictions, and a leaderboard.
 
-> **Verification status:** The backend test suite most recently completed with 321 passed and 96% statement coverage. The current Alembic revision matched the migration head, and `alembic check` reported no new upgrade operations. Production deployment and the 50-client/one-second WebSocket target must be verified separately.
+Follow live matches with real-time score updates and ball-by-ball commentary.  
+Get AI-generated insights and ask questions about ongoing matches.  
+Connect with fellow cricket fans through interactive live chat.  
+Make match predictions, compete with other fans, and climb the leaderboard.
+
+## 🚀 Live Application
+
+[https://frontend-chi-two-2sx9zfvhlp.vercel.app](https://frontend-chi-two-2sx9zfvhlp.vercel.app)
 
 ## Features
 
