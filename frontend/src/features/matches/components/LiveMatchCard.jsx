@@ -138,9 +138,9 @@ function LiveMatchCard({
     String(scoreboard.status || "").toLowerCase() === "live";
 
   return (
-    <section className="overflow-hidden rounded-3xl border border-[#087bff]/25 bg-gradient-to-br from-[#172b50] via-[#111f3d] to-[#0c1530] shadow-xl shadow-blue-950/20">
+    <section className="w-full min-w-0 overflow-hidden rounded-3xl border border-[#087bff]/25 bg-gradient-to-br from-[#172b50] via-[#111f3d] to-[#0c1530] shadow-xl shadow-blue-950/20">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-5 py-4 sm:px-7">
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex min-w-0 flex-wrap items-center gap-3">
           <span
             className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-[10px] font-black tracking-wider ${
               isLive
@@ -159,16 +159,18 @@ function LiveMatchCard({
             {scoreboard.match_type || "CRICKET"}
           </span>
 
-          <span className="flex items-center gap-1.5 text-xs text-slate-400">
-            <MapPin size={13} className="text-[#38bdf8]" />
-            {scoreboard.venue || "Venue unavailable"}
+          <span className="flex min-w-0 items-center gap-1.5 text-xs text-slate-400">
+            <MapPin size={13} className="shrink-0 text-[#38bdf8]" />
+            <span className="truncate">
+              {scoreboard.venue || "Venue unavailable"}
+            </span>
           </span>
         </div>
 
         <button
           onClick={onRefresh}
           disabled={loading}
-          className="inline-flex items-center gap-2 rounded-lg border border-white/10 px-3 py-2 text-xs font-bold text-slate-300 transition hover:border-[#087bff]/50 hover:bg-[#087bff]/10 hover:text-white disabled:opacity-50"
+          className="inline-flex shrink-0 items-center gap-2 rounded-lg border border-white/10 px-3 py-2 text-xs font-bold text-slate-300 transition hover:border-[#087bff]/50 hover:bg-[#087bff]/10 hover:text-white disabled:opacity-50"
         >
           <RefreshCw
             size={14}
@@ -178,23 +180,25 @@ function LiveMatchCard({
         </button>
       </div>
 
-      <div className="relative overflow-hidden px-3 py-8 sm:px-7 sm:py-10">
+      <div className="relative min-w-0 overflow-hidden px-3 py-8 sm:px-7 sm:py-10">
         <div className="pointer-events-none absolute -top-40 left-1/2 h-96 w-96 -translate-x-1/2 rounded-full bg-[#087bff]/10 blur-[100px]" />
 
-        <div className="relative mb-8 flex items-center justify-center gap-2 text-[10px] font-extrabold tracking-[.2em] text-[#38bdf8]">
-          <Trophy size={14} />
+        <div className="relative mb-8 flex min-w-0 items-center justify-center gap-2 text-[10px] font-extrabold tracking-[.2em] text-[#38bdf8]">
+          <Trophy size={14} className="shrink-0" />
           MATCH CENTRE
 
-          <span className="h-px w-7 bg-[#087bff]/40" />
+          <span className="h-px w-7 shrink-0 bg-[#087bff]/40" />
 
-          {currentInnings
-            ? `INNINGS ${currentInnings.innings_number}`
-            : "MATCH SUMMARY"}
+          <span className="truncate">
+            {currentInnings
+              ? `INNINGS ${currentInnings.innings_number}`
+              : "MATCH SUMMARY"}
+          </span>
         </div>
 
         {currentInnings && battingTeam && bowlingTeam ? (
           <>
-            <div className="relative mx-auto grid max-w-5xl grid-cols-[1fr_1.3fr_1fr] items-center gap-1 sm:gap-5 md:gap-8">
+            <div className="relative mx-auto grid w-full min-w-0 max-w-5xl grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)_minmax(0,1fr)] items-center gap-1 sm:gap-5 md:gap-8">
               <CaptainCard
                 key={`${battingTeam.id}-batting`}
                 team={battingTeam}
@@ -227,7 +231,7 @@ function LiveMatchCard({
                 </div>
 
                 <div className="mt-4 grid grid-cols-2 gap-2">
-                  <div className="rounded-xl border border-[#087bff]/25 bg-[#0b1530]/70 p-2 sm:p-3">
+                  <div className="min-w-0 rounded-xl border border-[#087bff]/25 bg-[#0b1530]/70 p-2 sm:p-3">
                     <p className="score-number text-base font-black text-[#38bdf8] sm:text-xl">
                       {Number(
                         currentInnings.run_rate || 0
@@ -239,7 +243,7 @@ function LiveMatchCard({
                     </p>
                   </div>
 
-                  <div className="rounded-xl border border-[#ef3038]/20 bg-[#0b1530]/70 p-2 sm:p-3">
+                  <div className="min-w-0 rounded-xl border border-[#ef3038]/20 bg-[#0b1530]/70 p-2 sm:p-3">
                     <p className="score-number text-base font-black text-[#ff858a] sm:text-xl">
                       {currentInnings.total_extras ?? 0}
                     </p>
